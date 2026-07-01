@@ -1,0 +1,29 @@
+' =============================================================================
+' Manifest additions
+' Paste the relevant block into Project > Manifest Editor in the B4A / B4i IDE.
+' =============================================================================
+
+' ---------- B4A (Project > Manifest Editor) ----------
+AddManifestText(
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+<uses-permission android:name="android.permission.INTERNET" />
+)
+
+' Belt-and-suspenders orientation lock (in addition to #SupportedOrientations
+' in Main.bas) and keep the activity alive through rotation/keyboard events
+' instead of being recreated.
+SetApplicationAttribute(android:screenOrientation, "landscape")
+SetActivityAttribute(main, android:screenOrientation, "landscape")
+SetActivityAttribute(main, android:configChanges, "orientation|screenSize|keyboardHidden")
+
+' Optional but recommended for a kitchen-mounted display: keep the app as a
+' launcher-like kiosk. Requires the "Kiosk" additional library if you want to
+' fully lock Mom out of the home screen / notification shade.
+
+
+' ---------- B4i (handled in the B4i IDE UI, not code) ----------
+' 1. Project menu > Info.plist / Build Settings:
+'      "Supported interface orientations" -> Landscape Left, Landscape Right only.
+'      Uncheck Portrait.
+' 2. Background Modes: enable "Audio, AirPlay, and Picture in Picture" so
+'    playback continues if Mom briefly switches apps.
